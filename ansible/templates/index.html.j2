@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bare-vm</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f1117;
+      color: #e6e8ee;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .card {
+      max-width: 34rem;
+      padding: 2.5rem 3rem;
+      border: 1px solid #232733;
+      border-radius: 14px;
+      background: #161922;
+    }
+    h1 { margin: 0 0 .35rem; font-size: 1.7rem; letter-spacing: -.02em; }
+    p.sub { margin: 0 0 1.75rem; color: #8b93a7; font-size: .95rem; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.25rem; margin: 0; font-size: .9rem; }
+    dt { color: #8b93a7; }
+    dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .ok { color: #4ade80; }
+    footer { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid #232733; color: #6b7280; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>bare-vm</h1>
+    <p class="sub"><span class="ok">&#9679;</span> nginx is serving this page.</p>
+
+    <dl>
+      <dt>Host</dt><dd>{{ ansible_hostname }}</dd>
+      <dt>OS</dt><dd>{{ ansible_distribution }} {{ ansible_distribution_version }}</dd>
+      <dt>Region</dt><dd>us-east-1</dd>
+      <dt>Health</dt><dd><a href="/healthz" style="color:#7aa2f7">/healthz</a></dd>
+    </dl>
+
+    <footer>
+      Provisioned with Terraform, configured with Ansible.<br>
+      Deployed by <strong>UDAP</strong>.
+    </footer>
+  </main>
+</body>
+</html>

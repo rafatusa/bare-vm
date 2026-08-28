@@ -1,0 +1,24 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    server_name _;
+
+    root {{ site_root }};
+    index index.html;
+
+    # Keep the response small and cacheable; this host serves static content only.
+    gzip on;
+    gzip_types text/plain text/css application/javascript;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Lightweight endpoint for the pipeline's verify stage and future monitoring.
+    location = /healthz {
+        access_log off;
+        add_header Content-Type text/plain;
+        return 200 "ok\n";
+    }
+}

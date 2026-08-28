@@ -1,0 +1,15 @@
+# udap:meta cloud=aws region=us-east-1 target=ec2
+
+direction: right
+user: Visitor { shape: person; udap-type: generic.user }
+vpc: Default VPC (vpc-08750793f051e477b) {
+  sg: Security Group (22, 80) { shape: rectangle; udap-type: aws.ec2 }
+  web: EC2 t3.micro - nginx { shape: rectangle; udap-type: aws.ec2 }
+  eip: Elastic IP { shape: rectangle; udap-type: aws.ec2 }
+}
+github: GitHub Actions { shape: rectangle; udap-type: generic.app }
+
+user -> vpc.eip: HTTP 80
+vpc.eip -> vpc.web: routes to instance
+vpc.sg -> vpc.web: allows 22 and 80
+github -> vpc.web: SSH configure (Ansible)
